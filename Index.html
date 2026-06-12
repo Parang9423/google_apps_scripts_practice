@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <title>Attendance App</title>
+</head>
+<body>
+  <h1>Attendance App</h1>
+  <p>This is a sanitized frontend scaffold. Replace YOUR_LOGO_IMAGE_URL only in deployment.</p>
+  <input id="employeeId" placeholder="Employee ID">
+  <button onclick="record('CHECK_IN')">Check in</button>
+  <button onclick="record('CHECK_OUT')">Check out</button>
+  <p id="message"></p>
+  <script>
+    function record(type) {
+      const employeeId = document.getElementById('employeeId').value.trim();
+      google.script.run.withSuccessHandler(function(response) {
+        document.getElementById('message').textContent = response.message;
+      }).recordAttendance({ employeeId: employeeId, type: type });
+    }
+  </script>
+</body>
+</html>
